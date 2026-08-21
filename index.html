@@ -20,15 +20,21 @@
                 <span>1. Código JavaScript</span>
                 <span style="font-size: 0.8em; color: #6b7280;">Prueba de Escritorio Virtual</span>
             </div>
+            <div class="inspector-title">Variables en Memoria:</div>
             <div class="state-inspector">
-                <strong style="color: #4b5563;">Variables en Memoria:</strong>
                 <span>numero = <span id="var-num" class="badge">-</span></span>
+                <span>limite = <input type="number" id="var-limit" class="var-input" min="1" max="30"
+                        value="10" title="L&iacute;mite del bucle while (1-30)"></span>
+                <span class="cond-label">Condici&oacute;n:</span>
+                <span id="cond-result" class="cond-badge hidden"
+                    title="Resultado de la evaluaci&oacute;n del while"></span>
             </div>
             <div class="code-area" id="code">
                 <div id="line-1" class="code-line"><span class="line-num">1</span><span class="keyword">let</span> <span
-                        class="variable">numero</span> = <span class="number">1</span>;</div>
+                        class="variable">numero</span> = <span id="code-init" class="number">1</span>;</div>
                 <div id="line-2" class="code-line"><span class="line-num">2</span><span class="keyword">while</span>
-                    (<span class="variable">numero</span> &lt;= <span class="number">10</span>) {</div>
+                    (<span class="variable">numero</span> &lt;= <span id="code-limit"
+                        class="number">10</span>) {</div>
                 <div id="line-3" class="code-line"><span class="line-num">3</span> <span
                         class="variable">console</span>.<span class="keyword">log</span>(<span
                         class="variable">numero</span>);</div>
@@ -48,13 +54,44 @@
             </div>
             <div class="console-area" id="console"></div>
         </div>
+
+        <!-- Panel Derecho: Tabla de Prueba de Escritorio -->
+        <div class="panel">
+            <div class="panel-header">
+                <span>3. Tabla de Prueba de Escritorio</span>
+            </div>
+            <div class="table-wrap" id="table-wrap">
+                <table id="desk-table">
+                    <thead>
+                        <tr>
+                            <th>Paso</th>
+                            <th>Iteraci&oacute;n</th>
+                            <th>numero</th>
+                            <th>&iquest;numero &lt;= <span id="table-cond-limit">10</span>?</th>
+                            <th>Salida</th>
+                        </tr>
+                    </thead>
+                    <tbody id="desk-tbody"></tbody>
+                </table>
+            </div>
+        </div>
     </div>
 
     <!-- Controles -->
     <div class="controls">
+        <button id="btn-reset" title="Reiniciar (R)">&#9198; Reiniciar</button>
         <button id="btn-prev" disabled>&#9664; Anterior</button>
-        <div id="step-counter">Paso: 0 / X</div>
+        <button id="btn-play" title="Reproducir / Pausar (Espacio)">&#9654; Play</button>
         <button id="btn-next">Siguiente &#9654;</button>
+        <select id="speed-select" title="Velocidad de reproducci&oacute;n">
+            <option value="0.5">0.5x</option>
+            <option value="1" selected>1x</option>
+            <option value="2">2x</option>
+            <option value="4">4x</option>
+        </select>
+        <input type="range" id="step-slider" min="0" max="10" value="0"
+            title="Saltar a cualquier paso" aria-label="Paso de simulaci&oacute;n">
+        <div id="step-counter">Paso: 0 / X</div>
     </div>
 
     <script src="app.js"></script>

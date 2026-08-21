@@ -34,22 +34,40 @@
  }
 
  .container {
-     display: flex;
-     flex: 1;
-     overflow: hidden;
-     padding: 1.5rem;
-     gap: 1.5rem;
- }
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      flex: 1;
+      overflow: hidden;
+      padding: 1.5rem;
+      gap: 1.5rem;
+  }
 
- .panel {
-     background: var(--panel-bg);
-     border-radius: 8px;
-     box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-     display: flex;
-     flex-direction: column;
-     overflow: hidden;
-     flex: 1;
- }
+  @media (max-width: 1100px) {
+      .container {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          overflow-y: auto;
+      }
+
+      .panel {
+          min-height: 340px;
+      }
+  }
+
+  @media (max-width: 720px) {
+      .container {
+          grid-template-columns: 1fr;
+      }
+  }
+
+  .panel {
+      background: var(--panel-bg);
+      border-radius: 8px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      min-height: 0;
+  }
 
  .panel-header {
      background: #e5e7eb;
@@ -145,7 +163,16 @@
  }
 
  /* Inspector de Estado */
- .state-inspector {
+  .inspector-title {
+      color: #4b5563;
+      font-weight: bold;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.75rem 1.5rem 0.25rem;
+  }
+
+  .state-inspector {
      background: #fdfbf7;
      padding: 1rem 1.5rem;
      border-bottom: 1px solid var(--border);
@@ -157,24 +184,127 @@
  }
 
  .badge {
-     background: var(--primary);
-     color: white;
-     padding: 0.25rem 0.75rem;
-     border-radius: 4px;
-     font-weight: bold;
- }
+      background: var(--primary);
+      color: white;
+      padding: 0.25rem 0.75rem;
+      border-radius: 4px;
+      font-weight: bold;
+  }
+
+  /* Input editable de variables en memoria */
+  .var-input {
+      width: 3.5rem;
+      padding: 0.25rem 0.5rem;
+      border: 2px solid var(--primary);
+      border-radius: 4px;
+      background: white;
+      color: var(--text-main);
+      font-family: 'Consolas', monospace;
+      font-size: 1rem;
+      font-weight: bold;
+      text-align: center;
+  }
+
+  .var-input:focus {
+      outline: none;
+      border-color: var(--primary-hover);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+  }
+
+  /* Badge de resultado de la condición */
+  .cond-label {
+      color: #4b5563;
+  }
+
+  .cond-badge {
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-weight: bold;
+      font-size: 0.9rem;
+      letter-spacing: 0.03em;
+  }
+
+  .badge-true {
+      background: #16a34a;
+      color: white;
+  }
+
+  .badge-false {
+      background: #dc2626;
+      color: white;
+  }
+
+  .hidden {
+      display: none;
+  }
+
+  /* Tabla de Prueba de Escritorio */
+  .table-wrap {
+      flex: 1;
+      overflow-y: auto;
+  }
+
+  #desk-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+  }
+
+  #desk-table th,
+  #desk-table td {
+      padding: 0.5rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      white-space: nowrap;
+  }
+
+  #desk-table th {
+      position: sticky;
+      top: 0;
+      background: #f3f4f6;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #4b5563;
+      z-index: 1;
+  }
+
+  #desk-table td:nth-child(3) {
+      font-family: 'Consolas', monospace;
+      font-weight: bold;
+  }
+
+  .row-current {
+      background: #dbeafe;
+      box-shadow: inset 3px 0 0 var(--primary);
+  }
+
+  .cell-true {
+      color: #16a34a;
+      font-weight: bold;
+  }
+
+  .cell-false {
+      color: #dc2626;
+      font-weight: bold;
+  }
 
  /* Controles */
- .controls {
-     padding: 1rem 2rem;
-     background: var(--panel-bg);
-     display: flex;
-     justify-content: center;
-     gap: 1.5rem;
-     border-top: 1px solid var(--border);
-     align-items: center;
-     box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
- }
+  .controls {
+      padding: 1rem 2rem;
+      background: var(--panel-bg);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+  }
+
+  .controls button {
+      padding: 0.75rem 1.25rem;
+  }
 
  button {
      background: var(--primary);
@@ -200,11 +330,36 @@
  }
 
  #step-counter {
-     font-weight: bold;
-     font-size: 1.1rem;
-     min-width: 120px;
-     text-align: center;
-     background: #e5e7eb;
-     padding: 0.5rem 1rem;
-     border-radius: 20px;
- }
+      font-weight: bold;
+      font-size: 1.1rem;
+      min-width: 120px;
+      text-align: center;
+      background: #e5e7eb;
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+  }
+
+  /* Slider de pasos */
+  #step-slider {
+      flex: 1;
+      max-width: 320px;
+      min-width: 140px;
+      accent-color: var(--primary);
+      cursor: pointer;
+  }
+
+  /* Selector de velocidad */
+  #speed-select {
+      padding: 0.6rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--panel-bg);
+      font-size: 0.95rem;
+      font-weight: bold;
+      color: var(--text-main);
+      cursor: pointer;
+  }
+
+  #speed-select:hover {
+      border-color: var(--primary);
+  }
