@@ -1,0 +1,210 @@
+ :root {
+     --bg-color: #f3f4f6;
+     --panel-bg: #ffffff;
+     --text-main: #1f2937;
+     --primary: #2563eb;
+     --primary-hover: #1d4ed8;
+     --code-bg: #1e1e1e;
+     --code-text: #d4d4d4;
+     --code-active: #37373d;
+     --border: #d1d5db;
+ }
+
+ body {
+     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+     margin: 0;
+     background-color: var(--bg-color);
+     color: var(--text-main);
+     display: flex;
+     flex-direction: column;
+     height: 100vh;
+ }
+
+ header {
+     background: var(--primary);
+     color: white;
+     padding: 1rem;
+     text-align: center;
+     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+ }
+
+ header h2 {
+     margin: 0;
+     font-size: 1.5rem;
+ }
+
+ .container {
+     display: flex;
+     flex: 1;
+     overflow: hidden;
+     padding: 1.5rem;
+     gap: 1.5rem;
+ }
+
+ .panel {
+     background: var(--panel-bg);
+     border-radius: 8px;
+     box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+     display: flex;
+     flex-direction: column;
+     overflow: hidden;
+     flex: 1;
+ }
+
+ .panel-header {
+     background: #e5e7eb;
+     padding: 0.75rem 1rem;
+     font-weight: bold;
+     font-size: 0.95rem;
+     text-transform: uppercase;
+     letter-spacing: 0.05em;
+     border-bottom: 1px solid var(--border);
+     display: flex;
+     justify-content: space-between;
+     align-items: center;
+ }
+
+ /* Editor de Código */
+ .code-area {
+     background: var(--code-bg);
+     color: var(--code-text);
+     font-family: 'Consolas', 'Courier New', Courier, monospace;
+     flex: 1;
+     padding: 1rem 0;
+     overflow-y: auto;
+     font-size: 1.1rem;
+     line-height: 1.6;
+ }
+
+ .code-line {
+     padding: 0.15rem 1rem;
+     border-left: 4px solid transparent;
+     display: block;
+     transition: background 0.2s, border-color 0.2s;
+ }
+
+ .code-line.active {
+     background: var(--code-active);
+     border-left-color: #569cd6;
+ }
+
+ .line-num {
+     color: #858585;
+     display: inline-block;
+     width: 2.5rem;
+     user-select: none;
+     border-right: 1px solid #404040;
+     margin-right: 1rem;
+     text-align: right;
+     padding-right: 0.5rem;
+ }
+
+ .keyword {
+     color: #569cd6;
+     font-weight: bold;
+ }
+
+ .variable {
+     color: #9cdcfe;
+ }
+
+ .number {
+     color: #b5cea8;
+ }
+
+ .string {
+     color: #ce9178;
+ }
+
+ .comment {
+     color: #6a9955;
+     font-style: italic;
+ }
+
+ /* Consola */
+ .console-area {
+     background: #0c0c0c;
+     color: #00ff00;
+     font-family: 'Consolas', 'Courier New', Courier, monospace;
+     flex: 1;
+     padding: 1.5rem;
+     overflow-y: auto;
+     font-size: 1.1rem;
+     line-height: 1.5;
+ }
+
+ .console-log {
+     margin-bottom: 0.25rem;
+ }
+
+ .console-desc {
+     color: #eab308;
+     margin-top: 1rem;
+     border-top: 1px dashed #555;
+     padding-top: 0.5rem;
+ }
+
+ /* Inspector de Estado */
+ .state-inspector {
+     background: #fdfbf7;
+     padding: 1rem 1.5rem;
+     border-bottom: 1px solid var(--border);
+     font-family: 'Consolas', monospace;
+     font-size: 1.1rem;
+     display: flex;
+     align-items: center;
+     gap: 1rem;
+ }
+
+ .badge {
+     background: var(--primary);
+     color: white;
+     padding: 0.25rem 0.75rem;
+     border-radius: 4px;
+     font-weight: bold;
+ }
+
+ /* Controles */
+ .controls {
+     padding: 1rem 2rem;
+     background: var(--panel-bg);
+     display: flex;
+     justify-content: center;
+     gap: 1.5rem;
+     border-top: 1px solid var(--border);
+     align-items: center;
+     box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+ }
+
+ button {
+     background: var(--primary);
+     color: white;
+     border: none;
+     padding: 0.75rem 2rem;
+     border-radius: 6px;
+     font-weight: bold;
+     font-size: 1rem;
+     cursor: pointer;
+     transition: background 0.2s, transform 0.1s;
+ }
+
+ button:hover:not(:disabled) {
+     background: var(--primary-hover);
+     transform: translateY(-1px);
+ }
+
+ button:disabled {
+     background: #9ca3af;
+     cursor: not-allowed;
+     opacity: 0.7;
+ }
+
+ #step-counter {
+     font-weight: bold;
+     font-size: 1.1rem;
+     min-width: 120px;
+     text-align: center;
+     background: #e5e7eb;
+     padding: 0.5rem 1rem;
+     border-radius: 20px;
+ }

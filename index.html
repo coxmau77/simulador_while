@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador: Bucle While</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <h2>Simulador de Ejecución: Bucle While</h2>
+    </header>
+
+    <div class="container">
+        <!-- Panel Izquierdo: Editor -->
+        <div class="panel">
+            <div class="panel-header">
+                <span>1. Código JavaScript</span>
+                <span style="font-size: 0.8em; color: #6b7280;">Prueba de Escritorio Virtual</span>
+            </div>
+            <div class="state-inspector">
+                <strong style="color: #4b5563;">Variables en Memoria:</strong>
+                <span>numero = <span id="var-num" class="badge">-</span></span>
+            </div>
+            <div class="code-area" id="code">
+                <div id="line-1" class="code-line"><span class="line-num">1</span><span class="keyword">let</span> <span
+                        class="variable">numero</span> = <span class="number">1</span>;</div>
+                <div id="line-2" class="code-line"><span class="line-num">2</span><span class="keyword">while</span>
+                    (<span class="variable">numero</span> &lt;= <span class="number">10</span>) {</div>
+                <div id="line-3" class="code-line"><span class="line-num">3</span> <span
+                        class="variable">console</span>.<span class="keyword">log</span>(<span
+                        class="variable">numero</span>);</div>
+                <div id="line-4" class="code-line"><span class="line-num">4</span> <span
+                        class="variable">numero</span>++;</div>
+                <div id="line-5" class="code-line"><span class="line-num">5</span>}</div>
+                <div id="line-6" class="code-line"><span class="line-num">6</span><span
+                        class="variable">console</span>.<span class="keyword">log</span>(<span class="string">"Fin del
+                        bucle"</span>);</div>
+            </div>
+        </div>
+
+        <!-- Panel Derecho: Consola -->
+        <div class="panel">
+            <div class="panel-header">
+                <span>2. Salida de Consola</span>
+            </div>
+            <div class="console-area" id="console"></div>
+        </div>
+    </div>
+
+    <!-- Controles -->
+    <div class="controls">
+        <button id="btn-prev" disabled>&#9664; Anterior</button>
+        <div id="step-counter">Paso: 0 / X</div>
+        <button id="btn-next">Siguiente &#9654;</button>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
